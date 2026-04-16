@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator Event</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a1a2f;
+            color: white;
+        }
+        header {
+            background: #0a1a2f;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #FFB347;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .logo img {
+            height: 60px;
+        }
+        .logo h1 {
+            color: #FFB347;
+            font-size: 32px;
+        }
+        .location {
+            margin-top: 10px;
+            color: #FFCF6E;
+            font-size: 14px;
+        }
+        nav {
+            background: #0f2740;
+            padding: 12px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #FFB347;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+        section {
+            margin-bottom: 60px;
+        }
+        h2 {
+            color: #FFB347;
+            font-size: 28px;
+            margin-bottom: 20px;
+            border-left: 4px solid #FFB347;
+            padding-left: 15px;
+        }
+        .slider {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        .slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            font-size: 24px;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        .prev { left: 10px; }
+        .next { right: 10px; }
+        
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .contact-label {
+            font-weight: bold;
+            color: #FFCF6E;
+            width: 120px;
+        }
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            display: inline-block;
+            padding: 5px 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+        }
+        .contact-links a:hover {
+            background: #FFB347;
+            color: black;
+        }
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .fact {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 3px solid #FFB347;
+        }
+        .fact-number {
+            color: #FFCF6E;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        .price-img {
+            max-width: 100%;
+            border-radius: 20px;
+            border: 1px solid gold;
+            margin-top: 20px;
+        }
+        footer {
+            background: #03060c;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+        }
+        @media (max-width: 700px) {
+            .contact-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .logo { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="Логотип" onerror="this.style.display='none'">
+        <h1>Aviator Event</h1>
+    </div>
+    <div class="location">📍 Мероприятия по Москве и Московской области</div>
+</header>
+
+<nav>
+    <a href="#home">ГЛАВНАЯ</a>
+    <a href="#services">УСЛУГИ</a>
+    <a href="#about">О НАС</a>
+    <a href="#contacts">КОНТАКТЫ</a>
+</nav>
+
+<main class="container">
+    <!-- Слайдер -->
+    <section id="home">
+        <div class="slider">
+            <div class="slides" id="slides"></div>
+            <button class="slider-btn prev" id="prevBtn">❮</button>
+            <button class="slider-btn next" id="nextBtn">❯</button>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services">
+        <h2>УСЛУГИ</h2>
+        <p><strong style="color:#FFCF6E">УСЛУГИ, КОТОРЫЕ МЕНЯЮТ ПРЕДСТАВЛЕНИЕ О ПРАЗДНИКЕ</strong></p>
+        <p>Мы, Летная школа «Авиатор», создали направление, аналогов которому в Российской Федерации не существует. Мы разворачиваем на вашей территории полноценный АЭРОПОРТ.</p>
+        <ul style="margin: 15px 0 15px 25px; line-height: 1.6;">
+            <li><strong>Уникальные авиатренажёры:</strong> Як-40 и Л-39 «Альбатрос»</li>
+            <li><strong>Антураж высокого полета:</strong> Реактивные двигатели, кресла Boeing, костюмы пилотов</li>
+            <li><strong>Техническое оснащение шоу:</strong> Свет, звук, дым, гигантские воздушные змеи</li>
+        </ul>
+        <p><em>Выезжаем только на частные территории (загородные дома, резиденции, поместья).</em></p>
+        
+        <h3 style="color:#FFCF6E; margin-top: 30px;">Наш прайс-лист</h3>
+        <img class="price-img" src="price.jpg" alt="Прайс-лист" onerror="this.style.display='none'">
+    </section>
+
+    <!-- О нас -->
+    <section id="about">
+        <h2>О НАС</h2>
+        <p><strong style="color:#FFCF6E">Летная школа «Авиатор» — мы приземляем небо прямо у вашего порога</strong></p>
+        <p>Уже 12 лет «Авиатор» — абсолютный лидер в сфере авиационного образования и развлечений в РФ. Наша коллекция: Л-39 «Альбатрос», Як-40, Boeing 737.</p>
+        <p><strong style="color:#FFCF6E">ПОЧЕМУ ИМЕННО МЫ?</strong></p>
+        <p>Выбирая «Авиатор», вы приобретаете статус, безопасность и эксклюзивный опыт, недоступный больше нигде в России.</p>
+        <ul style="margin: 15px 0 15px 25px; line-height: 1.6;">
+            <li><strong>Монополисты эксклюзива</strong> — №1 в стране по выездным авиамероприятиям</li>
+            <li><strong>Опыт, подтвержденный небом</strong> — каждый сотрудник — пилот с огромным налётом часов</li>
+            <li><strong>Доверие Элиты</strong> — партнёры Аэрофлот, Туполев, Сухой, Ил</li>
+            <li><strong>Уникальный Флот</strong> — тренажёры Як-40 и Л-39</li>
+        </ul>
+        
+        <div style="text-align: center; margin: 30px 0 20px;"><strong style="color:#FFCF6E">✈ 10 фактов о том, как мы превращаем задачи клиентов в успешные мероприятия</strong></div>
+        <div class="facts-grid">
+            <div class="fact"><div class="fact-number">ФАКТ 1</div>🗓️ Любую задачу решаем за 48 часов</div>
+            <div class="fact"><div class="fact-number">ФАКТ 2</div>🎯 98% клиентов приходят по рекомендации</div>
+            <div class="fact"><div class="fact-number">ФАКТ 3</div>📍 Работаем по Москве и Московской области</div>
+            <div class="fact"><div class="fact-number">ФАКТ 4</div>🎭 Индивидуальный сценарий под каждого клиента</div>
+            <div class="fact"><div class="fact-number">ФАКТ 5</div>⚙️ Собственная техническая база</div>
+            <div class="fact"><div class="fact-number">ФАКТ 6</div>🛡️ Полное юридическое сопровождение</div>
+            <div class="fact"><div class="fact-number">ФАКТ 7</div>🚚 Доставка техники по Москве и МО за 48 часов</div>
+            <div class="fact"><div class="fact-number">ФАКТ 8</div>💰 Прозрачная смета без скрытых платежей</div>
+            <div class="fact"><div class="fact-number">ФАКТ 9</div>💡 3 запасных плана на случай форс-мажора</div>
+            <div class="fact"><div class="fact-number">ФАКТ 10</div>📞 Бесплатная консультация и выезд специалиста</div>
+        </div>
+        <p style="margin-top: 20px;"><strong>«Авиатор» — это там, где мечты о полете становятся реальностью.</strong></p>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+        <h2>КОНТАКТЫ</h2>
+        <div class="contact-card">
+            <div class="contact-row">
+                <div class="contact-label">📞 Филипп</div>
+                <div class="contact-links">
+                    <a href="tel:+79528397847">📱 +7(952)839-78-47</a>
+                    <a href="https://t.me/+79528397847">✈ Telegram</a>
+                    <a href="mailto:fkipdemir@gmail.com">✉ fkipdemir@gmail.com</a>
+                </div>
+            </div>
+            <div class="contact-row">
+                <div class="contact-label">📞 Наталья</div>
+                <div class="contact-links">
+                    <a href="tel:+79009099163">📱 +7(900)909-91-63</a>
+                    <a href="https://t.me/+79009099163">✈ Telegram</a>
+                </div>
+            </div>
+            <div class="contact-row">
+                <div class="contact-label">🤝 Сотрудничество</div>
+                <div class="contact-links">
+                    <a href="mailto:eventaviator3@gmail.com">✉ eventaviator3@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © Aviator Event — Летная школа «Авиатор» | Небо начинается у вашего порога
+</footer>
+
+<script>
+    // Слайдер - 7 фото
+    const images = [
+        "slide1.jpg",
+        "slide2.jpg",
+        "slide3.jpg",
+        "slide4.jpg",
+        "slide5.jpg",
+        "slide6.jpg",
+        "slide7.jpg"
+    ];
+    
+    let currentIndex = 0;
+    const slidesContainer = document.getElementById('slides');
+    
+    function buildSlider() {
+        slidesContainer.innerHTML = '';
+        images.forEach(img => {
+            const slide = document.createElement('div');
+            slide.className = 'slide';
+            slide.style.backgroundImage = `url('${img}')`;
+            slidesContainer.appendChild(slide);
+        });
+        updateSlider();
+    }
+    
+    function updateSlider() {
+        slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+    
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % images.length;
+        updateSlider();
+    }
+    
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        updateSlider();
+    }
+    
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+    setInterval(nextSlide, 5000);
+    buildSlider();
+</script>
+</body>
+</html>
